@@ -1,0 +1,5 @@
+package com.ecommerce.user.strategy;
+
+public interface PasswordEncryptionStrategy {
+
+}

@@ -1,0 +1,7 @@
+package com.ecommerce.user.model;
+
+public class UserStatus {
+	
+	ACTIVE, INACTIVE, SUSPENDED, DELETED;
+
+}

@@ -1,0 +1,5 @@
+package com.ecommerce.product.strategy;
+
+public class StandardPricingStrategy {
+
+}

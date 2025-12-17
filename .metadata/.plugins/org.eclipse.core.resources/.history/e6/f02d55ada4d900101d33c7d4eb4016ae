@@ -1,0 +1,18 @@
+package com.ecommerce.user.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ecommerce.user.service.Userservice;
+
+@RestController
+@RequestMapping("/users")
+public class UserController {
+	
+	private final Userservice userService;
+	
+	public UserController(Userservice userUservice) {
+		this.userService = userService;
+
+}

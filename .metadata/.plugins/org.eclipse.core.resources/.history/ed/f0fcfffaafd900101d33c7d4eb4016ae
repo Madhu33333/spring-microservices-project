@@ -1,0 +1,50 @@
+package com.ecommerce.product.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.ecommerce.product.dto.ProductDTO;
+import com.ecommerce.product.model.Product;
+import com.ecommerce.product.model.ProductStatus;
+import com.ecommerce.product.observer.ProductSubject;
+import com.ecommerce.product.observer.StockAlretObserver;
+import com.ecommerce.product.repository.ProductRepository;
+import com.ecommerce.product.strategy.PricingStrategy;
+
+import jakarta.transaction.Transactional;
+
+
+@Service
+@Transactional
+public class ProductService {
+	
+	 private final ProductRepository productRepository;
+	    private final PricingStrategy pricingStrategy;
+	    private final ProductSubject productSubject;
+	    private final StockAlretObserver stockAlertObserver;
+
+	    @Autowired
+	    public ProductService(ProductRepository productRepository,
+	                        PricingStrategy pricingStrategy,
+	                        StockAlretObserver stockAlertObserver) {
+	        this.productRepository = productRepository;
+	        this.pricingStrategy = pricingStrategy;
+	        this.stockAlertObserver = stockAlertObserver;
+	        this.productSubject = new ProductSubject();
+	        this.productSubject.attach(stockAlertObserver);
+	    }
+
+	    public ProductDTO createProduct(ProductDTO productDTO) {
+	        Product product = new Product();
+	        product.setName(productDTO.getName());
+	        product.setDescription(productDTO.getDescription());
+	        product.setPrice(productDTO.getPrice());
+	        product.setStockQuantity(productDTO.getStockQuantity());
+	        product.setCategory(productDTO.getCategory());
+	        product.setBrand(productDTO.getBrand());
+	        product.setImageUrl(productDTO.getImageUrl());
+	        product.setStatus(productDTO.getStatus() != null ? 
+	                         productDTO.getStatus() : ProductStatus.ACTIVE);
+
+	    }
+}
